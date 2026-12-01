@@ -3270,6 +3270,12 @@ function dayData(d) {
   [x.act, x.bark].forEach(o => { const m = Math.max(o.n, o.sim); o.fa = o.n / m; o.fs = o.sim / m; });   // bar lengths are proportional to the numbers (longest bar = full track)
   x.diary.poster = N2 + 'diary_' + (n === 28 ? 5 : ((n - 24) % 5 + 5) % 5 + 1) + '.jpg'; x.diary.vid = 'live';   // thumbnails rotate through the 5 stills (11/21 uses #5, the dog is large in frame); every day plays the same clip as 11/24
   if (new Date(2026, 10, n).getDay() === 4) x.diary = Object.assign({}, x.diary, { txt: DIARY_THU });
+  // every other day also lists 5 moments (same style as 11/28), picked per day from a pool; times run in order
+  const DD_POOL = ['Looking at the window', 'Running in the living room', 'Sleeping on his bed', 'Looking at the door', 'Played with a toy', 'Walking around the kitchen', 'Resting on the couch', 'Sniffing around the living room', 'Chewing on a toy', 'Watching outside from the sofa'];
+  const DD_TIMES = ['9:12AM', '10:05AM', '11:23AM', '12:05PM', '1:23PM', '2:05PM', '3:05PM', '4:30PM', '5:15PM'];
+  const dr = ddRnd(n * 977 + 13), ddPick = (arr, k) => { const a = arr.slice(), r = []; while (r.length < k) r.push(a.splice(Math.floor(dr() * a.length), 1)[0]); return r; };
+  const ts = ddPick(DD_TIMES, 5).sort((a, b) => DD_TIMES.indexOf(a) - DD_TIMES.indexOf(b)), ac = ddPick(DD_POOL, 5);
+  x.diary = Object.assign({}, x.diary, { items: ac.map((t, i) => t + ' @ ' + ts[i]) });
   if (n === 28) x.diary = Object.assign({}, x.diary, { txt: DIARY_SAT, items: DIARY_SAT_LIST });   // Figma Saturday diary (11/28)
   x.jit = n;
   return x;
