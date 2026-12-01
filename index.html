@@ -958,6 +958,7 @@ img { display: block; }
 .n2-ch i.hi { background: #8FBDD6; }
 .n2-ch.pre i { transform: scaleY(0); transition: none; }
 .n2-ln { position: absolute; left: -.5px; width: 149px; height: 1px; max-width: none; }
+.n2-ln.n15 { left: -.75px; width: 149.5px; height: 1.5px; }   /* Figma Line 99 (Activity, Barking): 1.5px dashes */
 .n2-ch em { position: absolute; width: 12px; height: 12px; text-align: center; font-style: normal; font-size: 12px; line-height: 12px; font-weight: 700; color: #A1A1A1; }
 .n2-ch em.t { color: #565656; }
 @media (prefers-reduced-motion: reduce) { .n2-ch i { transition: none !important; } .n2-ch.pre i { transform: none; } }
@@ -3229,11 +3230,11 @@ const ICO = {   // [file, left, top, w, h] inside the icon box (Figma geometry)
   meow: { w: 32, h: 32, p: [['B2_meow_bg.svg', 0, 0, 31.98, 32], ['B2_meow_fg.svg', .89, .86, 31.11, 31.04]] },
 };
 const CH = {    // chart geometry + bars (heights, bottom-aligned) straight from the Figma frames
-  eat:  { vals: [14, 22, 28, 28, 22, 19, 18], area: 28, line: 5.8, let: 32.5, h: 44.5, lf: 'B2_line_eat' },
-  drink:{ vals: [28, 23, 31, 28, 28, 31, 36], area: 36, line: 13.3, let: 40, h: 52, lf: 'B2_line_eat' },
-  act:  { vals: [27, 24, 25, 20, 21, 23, 18], area: 36, line: 13.3, let: 40, h: 52, lf: 'v2_line_act' },
-  bark: { vals: [36, 24, 25, 20, 21, 23, 18], area: 36, line: 13.3, let: 40, h: 52, lf: 'v2_line_act', hi: 0 },
-  meow: { vals: [34, 15, 27, 12, 30, 18, 22], area: 36, line: 13.3, let: 40, h: 52, lf: 'B2_line_eat', hi: 0 },
+  eat:  { vals: [14, 22, 28, 28, 22, 19, 18], area: 28, line: 5.8, let: 32.5, h: 44.5, lf: 'B2_line_eat', t15: 1 },
+  drink:{ vals: [28, 23, 31, 28, 28, 31, 36], area: 36, line: 13.3, let: 40, h: 52, lf: 'B2_line_eat', t15: 1 },
+  act:  { vals: [27, 24, 25, 20, 21, 23, 18], area: 36, line: 13.3, let: 40, h: 52, lf: 'v2_line_act', t15: 1 },
+  bark: { vals: [36, 24, 25, 20, 21, 23, 18], area: 36, line: 13.3, let: 40, h: 52, lf: 'v2_line_act', hi: 0, t15: 1 },
+  meow: { vals: [34, 15, 27, 12, 30, 18, 22], area: 36, line: 13.3, let: 40, h: 52, lf: 'B2_line_eat', hi: 0, t15: 1 },
 };
 const n2Icon = k => '<div class="n2-ic" style="width:' + ICO[k].w + 'px;height:' + ICO[k].h + 'px">' + ICO[k].p.map(([f, l, t, w, h]) => '<img src="' + A + f + '" alt="" style="left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px">').join('') + '</div>';
 const n2Letters = d => { const L = 'SMTWTFS', wd = x => (x - 8 + 70) % 7; return RP_X.map((_, i) => L[wd(+d - 6 + i)]); };
@@ -3288,7 +3289,7 @@ function n2Chart(k, d) {
   const vals = BASE[+d] ? g.vals.slice() : g.vals.map(h => Math.max(8, Math.min(g.area, Math.round(h * (.65 + .7 * jr())))));
   return '<div class="n2-ch" style="height:' + g.h + 'px">' +
     vals.map((h, i) => '<i class="' + (i === 6 ? 'hi' : '') + '" style="--bi:' + i + ';left:' + RP_X[i] + 'px;top:' + (g.area - h) + 'px;height:' + h + 'px"></i>').join('') +   // the selected day (last bar) is the dark one
-    '<img class="n2-ln" src="' + A + g.lf + '.svg" alt="" style="top:' + g.line + 'px">' +
+    (g.t15 ? '<img class="n2-ln n15" src="' + N2 + 'dash15.svg" alt="" style="top:' + (g.line - .25) + 'px">' : '<img class="n2-ln" src="' + A + g.lf + '.svg" alt="" style="top:' + g.line + 'px">') +
     lt.map((l, i) => '<em class="' + (i === 6 ? 't' : '') + '" style="left:' + RP_X[i] + 'px;top:' + g.let + 'px">' + l + '</em>').join('') + '</div>';
 }
 const chipH = (txt, up) => { const hi = parseInt(txt) > 15; return '<span class="n2-chip ' + (hi ? 'hi' : 'lo') + '"><img src="' + N2 + 'play_' + (up ? 'up' : 'dn') + '_' + (hi ? 'brown' : 'gray') + '.svg" alt=""><em>' + txt + '</em></span>'; };   // above 15% = orange badge, otherwise grey; the arrow shows the direction
@@ -4325,8 +4326,8 @@ document.addEventListener('touchmove', function(e) { if (e.touches.length > 1) e
 <button id="dp-toggle" aria-label="Show designs">Designs</button>
 <aside id="design-panel" aria-label="Design versions"><h4>Nanny Report Optimization</h4>
   <button data-v="O">Current Design</button>
-  <button data-v="P" class="on">Premium (Design A)</button>
   <button data-v="S">Standard</button>
+  <button data-v="P" class="on">Premium</button>
 </aside>
 <script>
 const dpPanel = document.getElementById('design-panel'), dpTog = document.getElementById('dp-toggle');
