@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#FFFEFB" id="theme-color" />
-<title>Nanny Chat bar</title>
+<title>Nanny Report Optimization</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
@@ -282,7 +282,7 @@ img { display: block; }
 .vh-top { flex: none; position: relative; z-index: 3; background: #fff; padding-top: var(--sb); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 .vh-titlebar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; }
 /* matched to the "Menu" title in the design screenshot (same width, height and stroke weight) */
-.page-title { font-size: 22px; line-height: 32px; font-weight: 490; letter-spacing: 0; color: var(--color-black-100); font-variation-settings: "opsz" 14; }
+.page-title { font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: 0; color: var(--color-black-100); font-variation-settings: "opsz" 14; }
 .vh-trash { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--color-black-100); }
 .vh-collapse { max-height: 140px; overflow: hidden; transition: max-height .28s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
 .vh-collapse.hidden { max-height: 0; opacity: 0; pointer-events: none; }
@@ -403,14 +403,14 @@ img { display: block; }
 .rp-titlebar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; }
 .rp-cal { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
 .rp-cal img { width: 24px; height: 24px; }
-.rp-month { text-align: center; font-size: 15px; line-height: 20px; color: var(--color-black-100); margin-top: 6px; }
+.rp-month { text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-black-100); margin-top: 6px; }
 .rp-days { display: flex; justify-content: center; gap: 6px; padding: 4px 0 14px; }
 .rp-day { width: 44px; height: 54px; display: flex; flex-direction: column; align-items: center; position: relative; }
 .rp-day i { width: 45px; height: 45px; border-radius: 50%; position: absolute; top: 0; left: -0.5px; z-index: 0; }
 .rp-day.on i { background: var(--color-yellow-100); }
 .rp-day small { position: relative; margin-top: 6px; font-size: 10px; line-height: 13px; color: var(--color-black-50); }
-.rp-day b { position: relative; font-size: 18px; line-height: 22px; font-weight: 400; color: var(--color-black-100); }
-.rp-day.on small { color: var(--color-black-100); }
+.rp-day b { position: relative; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--color-black-100); }
+.rp-day.on small { color: var(--color-black-50); }
 .rp-day.on b { font-weight: 700; }
 .rp-day.today::after { content: ''; position: absolute; top: 40px; width: 18px; height: 3px; border-radius: 2px; background: var(--color-yellow-100); }
 .rp-day.on::after { display: none; }
@@ -873,7 +873,7 @@ img { display: block; }
 .n2-dtext img { width: 20px; height: 20px; flex: none; margin-top: 10px; transition: transform .25s ease; }
 .n2-dtext.open img { transform: rotate(180deg); }
 .n2-wk { position: relative; border-radius: 16px; border: 1px solid transparent;
-  background: linear-gradient(151deg, rgba(218,180,250,.22), rgba(161,208,251,.22)) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #9B75FB, #5197D8) border-box; }
+  background: linear-gradient(151deg, rgba(218,180,250,.22), rgba(161,208,251,.22)) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(152deg, #E1DBFB 0%, #C3D9F3 100%) border-box; }
 .n2-wkA { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .n2-wk-h { display: flex; align-items: center; justify-content: space-between; height: 20px; font-size: 14px; line-height: 20px; font-weight: 700; color: #434343; }
 .n2-wk-h i { font-style: normal; font-weight: 400; }
@@ -909,7 +909,7 @@ img { display: block; }
 .n2-we .v.hi b { color: #5170D7; }
 .n2-we .v u { text-decoration: none; font-size: 11px; line-height: 14px; font-weight: 400; }
 .n2-cmp { position: relative; border-radius: 16px; border: .5px solid transparent; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 24px;
-  background: linear-gradient(151deg, rgba(218,180,250,.22), rgba(161,208,251,.22)) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #9B75FB, #5197D8) border-box; }
+  background: linear-gradient(151deg, rgba(218,180,250,.22), rgba(161,208,251,.22)) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(152deg, #E1DBFB 0%, #C3D9F3 100%) border-box; }
 .n2-cg { display: flex; flex-direction: column; gap: 12px; }
 .n2-cg-h { display: flex; gap: 11px; align-items: flex-start; }
 .n2-cg-h p { flex: 1; margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: #434343; min-height: 40px; }
@@ -950,10 +950,12 @@ img { display: block; }
 .n2-chip em { font-style: normal; font-size: 10px; line-height: 10px; font-weight: 700; white-space: nowrap; }
 .n2-chip img { width: 11px; height: 11px; transform: rotate(-90deg); }
 .n2-chip.lo { background: #ECECEC; } .n2-chip.lo em { color: #565656; }
-.n2-chip.hi { background: #FFE4CA; padding: 4px 6px; } .n2-chip.hi em { color: #7A6155; }
+.n2-chip.hi { background: #FFE4CA; padding: 3px 6px; } .n2-chip.hi em { color: #7A6155; }
+.n2-chip.rp-chip img { width: 10px; height: 10px; } .n2-chip.rp-chip img.u { transform: rotate(-90deg); } .n2-chip.rp-chip img.d { transform: rotate(90deg); }
+.sh2 .n2-chip.hi em, .vb-export .n2-chip.hi em { color: #805B45; }   /* Vet Brief frame keeps #805B45; the Nanny Report frame uses #7A6155 */
 .n2-ch { position: relative; width: 148px; flex: none; }
 .n2-ch i { position: absolute; width: 12px; background: #BBD7E6; border-radius: 2.45px 2.45px 0 0; transform-origin: 50% 100%; transition: transform .62s cubic-bezier(.2,.9,.28,1.04); transition-delay: calc(var(--bi, 0) * 55ms); }
-.n2-ch i.hi { background: rgba(30,123,172,.6); }
+.n2-ch i.hi { background: #8FBDD6; }
 .n2-ch.pre i { transform: scaleY(0); transition: none; }
 .n2-ln { position: absolute; left: -.5px; width: 149px; height: 1px; max-width: none; }
 .n2-ch em { position: absolute; width: 12px; height: 12px; text-align: center; font-style: normal; font-size: 12px; line-height: 12px; font-weight: 700; color: #A1A1A1; }
@@ -1021,7 +1023,7 @@ img { display: block; }
 .n2-cg-r { padding-right: 18px; }
 
 /* ===== 1123 V1: single design (Figma "Nanny Report Optimization Revised") ===== */
-.n2-beta { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 24px; padding: 4px 8px; border: 1px solid #fff; border-radius: 8px; flex: none; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 700; color: #565656; letter-spacing: 0;
+.n2-beta { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 24px; padding: 4px 8px; border: 1px solid transparent; border-radius: 8px; flex: none; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 700; color: #565656; letter-spacing: 0;
   background: linear-gradient(67.86deg, #FFE4CA 15.5%, #FFEFBA 63.8%, #CBFAEF 96%); }
 .rp-sec .n2-beta { margin: -2px 0; }
 .n2-wk-h { height: 24px; } .n2-wk-h .l { display: flex; align-items: center; gap: 8px; }
@@ -3237,11 +3239,11 @@ const n2Icon = k => '<div class="n2-ic" style="width:' + ICO[k].w + 'px;height:'
 const n2Letters = d => { const L = 'SMTWTFS', wd = x => (x - 8 + 70) % 7; return RP_X.map((_, i) => L[wd(+d - 6 + i)]); };
 // ── per-day report data: the 18th is the Figma design; every other day gets its own numbers, clip and diary ──
 const DD_DIARY = [
-  { poster: 'assets/d/poster_walking.jpg', vid: 'walking', txt: 'Archie had a calm day, balancing naps, meals, and gentle strolls. He wandered around the living room, sniffed his favorite spots, and occasionally paused to look out the window. He spent most of the afternoon relaxing on the rug before eagerly greeting you at the door.' },
-  { poster: 'assets/d/poster_barking1.jpg', vid: 'barking1', txt: 'Archie had an eventful day, balancing naps, meals, and a few noisy moments. He barked at a delivery in the morning, then settled down and explored the living room. He spent most of the afternoon resting before eagerly greeting you at the door.' },
-  { poster: 'assets/d/poster_lying.jpg', vid: 'lying', txt: 'Archie had a lazy day, balancing long naps, meals, and drinking breaks. He stretched out on the rug, woke up for a quick drink of water, and took a short stroll around the house. He spent most of the afternoon resting before eagerly greeting you at the door.' },
-  { poster: 'assets/d/poster_barking2.jpg', vid: 'barking2', txt: 'Archie had a playful day, balancing naps, meals, drinking, and plenty of toy time. He chewed on his favorite toy, ran a few laps around the sofa, and occasionally barked at the window. He spent most of the afternoon resting before eagerly greeting you at the door.' },
-  { poster: 'assets/d/poster_live.jpg', vid: 'live', txt: 'Archie had a quiet day, balancing naps, meals, and time by the window. He checked out the kitchen, watched the world go by, and occasionally barked at outside noises. He spent most of the afternoon resting before eagerly greeting you at the door.' },
+  { poster: 'assets/d/poster_walking.jpg', vid: 'walking', txt: 'Archie had a calm day, balancing naps, meals, and gentle strolls.' },
+  { poster: 'assets/d/poster_barking1.jpg', vid: 'barking1', txt: 'Archie had an eventful day, with naps, meals, and a few noisy moments.' },
+  { poster: 'assets/d/poster_lying.jpg', vid: 'lying', txt: 'Archie had a lazy day, with long naps, meals, and water breaks.' },
+  { poster: 'assets/d/poster_barking2.jpg', vid: 'barking2', txt: 'Archie had a playful day, with naps, meals, and plenty of toy time.' },
+  { poster: 'assets/d/poster_live.jpg', vid: 'live', txt: 'Archie had a quiet day, with naps, meals, and time by the window.' },
 ];
 const ddRnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 // Figma "Nanny Report Optimization Revised": 11/24 (Everyday) and 11/21 (Saturday) are the drawn frames; other days get their own numbers
@@ -3253,10 +3255,10 @@ const BASE = {
         bark: { n: 45, avg: 50, pct: 30, up: true, sim: 20, ul: 'less' },   // Figma copy says "less than usual"
         wk: 'Archie <b>moved 20% less</b> and <b>ate 30% more</b> this week. Cooler weather or extra treats are common reasons.' },
 };
-const DIARY_BASE = 'Archie had a quiet day, balancing naps, meals, and time by the window. He checked out the kitchen, watched the world go by, and occasionally barked at outside noises. He spent most of the afternoon resting before eagerly greeting you at the door.';
-const DIARY_SAT = 'Archie had a mellow day at home. Between naps, meals, and water breaks, he explored the living room, played with his toys, and barked at a few sounds outside.';
+const DIARY_BASE = 'Archie had a quiet day, with naps, meals, and time by the window.';
+const DIARY_SAT = 'Archie had a mellow day at home, napping, playing, and barking at a few sounds outside.';
 const DIARY_SAT_LIST = ['Looking at the window @ 11:23AM', 'Running in the living room @ 12:05PM', 'Sleeping on his bed @ 1:23PM', 'Looking at the door @ 2:05PM', 'Played with a toy @ 3:05PM'];
-const DIARY_THU = 'Archie had a relaxing day, balancing naps, meals, drinking, and playful moments. He explored the living room, played with his toys, and occasionally barked at outside noises. He spent most of the afternoon resting before eagerly greeting you at the door.';   // every Thursday
+const DIARY_THU = 'Archie had a relaxing day, with naps, meals, and playful moments.';   // every Thursday
 function dayData(d) {
   const n = +d, r = ddRnd(n * 7919 + 13), pick = (lo, hi) => lo + Math.round(r() * (hi - lo));
   const x = BASE[n] ? JSON.parse(JSON.stringify(BASE[n])) : {};
@@ -3290,7 +3292,7 @@ function n2Chart(k, d) {
     lt.map((l, i) => '<em class="' + (i === 6 ? 't' : '') + '" style="left:' + RP_X[i] + 'px;top:' + g.let + 'px">' + l + '</em>').join('') + '</div>';
 }
 const chipH = (txt, up) => { const hi = parseInt(txt) > 15; return '<span class="n2-chip ' + (hi ? 'hi' : 'lo') + '"><img src="' + N2 + 'play_' + (up ? 'up' : 'dn') + '_' + (hi ? 'brown' : 'gray') + '.svg" alt=""><em>' + txt + '</em></span>'; };   // above 15% = orange badge, otherwise grey; the arrow shows the direction
-const n2Chip = chipH;
+const n2Chip = (txt, up) => { const hi = parseInt(txt) > 15; return '<span class="n2-chip rp-chip ' + (hi ? 'hi' : 'lo') + '"><img class="' + (up ? 'u' : 'd') + '" src="' + N2 + 'tag_' + (hi ? 'brown' : 'gray') + '.svg" alt=""><em>' + txt + '</em></span>'; };   // Figma Premium_Final tags: 10px play glyph, #565656 / #7A6155
 const n2Num = (v, wide) => '<div class="n2-num"><b>' + v + '</b><small>times avg.</small></div>';
 const n2Info = '<button class="n2-infob" aria-label="How it works"><img class="n2-info" src="' + N2 + 'info.svg" alt=""></button>';
 const n2InCard = (t, html) => html.replace(/(<div class="n2-card[^"]*">)/, '$1<div class="rp-sec n2-in">' + t + '</div>');
@@ -3509,7 +3511,6 @@ function setupLearnSheet() {
     '<div class="lm-s">' + lmHead('activity', 'Activity') + '<p>Daily and weekly analysis of your pet’s activity history, using data from all motion alerts (excluding person alert).</p></div>' +
     '<div class="lm-s"><div class="lm-pair">' + lmHead('eating', 'Eating &amp;') + lmHead('drinking', 'Drinking') + '</div><p>Daily and weekly analysis of your pet’s eating and drinking history, using data from all motion alerts.</p></div>' +
     '<div class="lm-s"><div class="lm-pair">' + lmHead('barking', 'Barking &amp;') + lmHead('meowing', 'Meowing') + '</div><p>Daily and weekly analysis of your pet’s vocal history, using data from all barking- and meowing-related alerts.</p></div>' +
-    '<div class="lm-s"><span class="lm-h"><span class="lm-ic" style="width:20px"><img src="' + N2 + 'lm_vet.svg" alt="" style="left:0;top:2px;width:20px;height:20px"></span><b>Vet Brief</b></span><p>A Vet Brief summarizes your pet’s trends for the days you select, to share with your vet. For medical advice, exams, and diagnosis, rely on your vet.</p></div>' +
     '</div></div></div>');
   document.getElementById('lm-sheet').addEventListener('click', e => { if (e.target.closest('[data-lm-close]')) closeLM(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLM(); });
