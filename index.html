@@ -4323,10 +4323,10 @@ setupReportPage();
 document.addEventListener('touchmove', function(e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 </script>
 <button id="dp-toggle" aria-label="Show designs">Designs</button>
-<aside id="design-panel" aria-label="Design versions"><h4>Nanny Report Optimization / Vet Brief</h4>
-  <button data-d="O">Current Design</button>
-  <button data-d="N" class="on">Design A</button>
-  <div class="prem" style="display:flex"><span><b>Premium features</b></span><button class="sw on" id="prem-sw" aria-label="Premium features"><i></i></button></div>
+<aside id="design-panel" aria-label="Design versions"><h4>Nanny Report Optimization</h4>
+  <button data-v="O">Current Design</button>
+  <button data-v="P" class="on">Premium (Design A)</button>
+  <button data-v="S">Standard</button>
 </aside>
 <script>
 const dpPanel = document.getElementById('design-panel'), dpTog = document.getElementById('dp-toggle');
@@ -4337,8 +4337,15 @@ dpPanel.addEventListener('click', e => {
   if (nd) { NE_DATE = nd.dataset.nd; dpPanel.querySelectorAll('button[data-nd]').forEach(x => x.classList.toggle('on', x === nd)); if (NEDP && neDpEl()) { NEDP.ym = false; NEDP.vy = NEDP.y; NEDP.vm = NEDP.m; neIosRender(); } return; }
   const eo = e.target.closest('button[data-eo]');
   if (eo) { HL_OPT = eo.dataset.eo; dpPanel.querySelectorAll('button[data-eo]').forEach(x => x.classList.toggle('on', x === eo)); const pg = document.getElementById('page-report'); if (pg.classList.contains('show')) { const t = pg.scrollTop; renderReportDay(rpDay); pg.scrollTop = t; } return; }
-  const sw = e.target.closest('#prem-sw');
-  if (sw) { PREMIUM = !PREMIUM; sw.classList.toggle('on', PREMIUM); const pg = document.getElementById('page-report'); if (pg.classList.contains('show')) { const t = pg.scrollTop; renderReportDay(rpDay); pg.scrollTop = t; } return; }
+  const tv = e.target.closest('button[data-v]');
+  if (tv) {
+    const v = tv.dataset.v; PREMIUM = v !== 'S'; RP_DESIGN = v === 'O' ? 'O' : 'N';   // Standard = Design A with Premium features off
+    dpPanel.querySelectorAll('button[data-v]').forEach(x => x.classList.toggle('on', x === tv));
+    const pg = document.getElementById('page-report');
+    if (pg.classList.contains('show')) { const t = pg.scrollTop; renderReportDay(rpDay); pg.scrollTop = t; } else document.querySelector('.nav-item[data-tab="report"]').click();
+    if (matchMedia('(max-width: 560px)').matches) setTimeout(() => dpPanel.classList.remove('open'), 150);
+    return;
+  }
   const b = e.target.closest('button[data-d]'); if (!b) return;
   setDesign(b.dataset.d);
   if (matchMedia('(max-width: 560px)').matches) setTimeout(() => dpPanel.classList.remove('open'), 150);
